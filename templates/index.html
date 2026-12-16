@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Sentiment Analysis</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            max-width: 750px;
+            margin: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #cccccc;
+        }
+
+        textarea {
+            width: 95%;
+            height: 150px;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #eef2ff;
+            border-radius: 8px;
+        }
+
+        .error {
+            color: red;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Movie Sentiment Analysis</h1>
+
+    <p>Enter a movie review to predict its sentiment.</p>
+
+    <form method="POST">
+
+        <textarea
+            name="review"
+            placeholder="Enter your movie review..."
+        >{{ review }}</textarea>
+
+        <br>
+
+        <button type="submit">Analyse Review</button>
+
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if sentiment %}
+
+    <div class="result">
+
+        <h2>Prediction: {{ sentiment }}</h2>
+
+        <p>Confidence: {{ confidence }}%</p>
+
+        <p>Negative Probability: {{ negative_probability }}%</p>
+
+        <p>Positive Probability: {{ positive_probability }}%</p>
+
+        <p>CPU Prediction Time: {{ prediction_time }} ms</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
