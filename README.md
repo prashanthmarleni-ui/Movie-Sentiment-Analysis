@@ -1,4 +1,3 @@
-
 # Movie Review Sentiment Analysis Using DistilBERT
 
 ## Project Overview
@@ -24,6 +23,7 @@ It also displays prediction confidence, positive probability, negative probabili
 
 ## Project Structure
 
+```text
 Movie-Sentiment-Analysis/
 │
 ├── app.py
@@ -37,40 +37,63 @@ Movie-Sentiment-Analysis/
 │
 └── templates/
     └── index.html
+```
 
 ## Installation
 
 Clone the repository:
 
-    git clone https://github.com/prashanthmarleni-ui/Movie-Sentiment-Analysis.git
+```bash
+git clone https://github.com/prashanthmarleni-ui/Movie-Sentiment-Analysis.git
+```
 
 Open the project folder:
 
-    cd Movie-Sentiment-Analysis
+```bash
+cd Movie-Sentiment-Analysis
+```
 
 Install dependencies:
 
-    pip install -r requirements.txt
+```bash
+pip install -r requirements.txt
+```
 
 ## Model Setup
 
-The trained DistilBERT model files are not included in this repository.
+The trained DistilBERT model is hosted separately on Hugging Face because the model weights are too large to include in the GitHub repository.
 
-Obtain the trained model folder separately and place it inside the project directory using the folder name:
+**Hugging Face Model Repository:**
 
-    model/
+https://huggingface.co/SRIKATH111/movie-sentiment-distilbert
 
-Ensure that the model folder contains the required configuration, weights and tokenizer files.
+Install the Hugging Face Hub library:
+
+```bash
+pip install huggingface_hub
+```
+
+Download the trained model into the project directory:
+
+```bash
+python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='SRIKATH111/movie-sentiment-distilbert', local_dir='model')"
+```
+
+After downloading, ensure that the `model` folder contains the configuration, model weights and tokenizer files.
 
 ## Run the Application
 
 Start the Flask application:
 
-    python app.py
+```bash
+python app.py
+```
 
 Open your browser and visit:
 
-    http://127.0.0.1:5000/
+```text
+http://127.0.0.1:5000/
+```
 
 ## Application Features
 
@@ -93,8 +116,12 @@ DistilBERT:
 
 https://huggingface.co/distilbert/distilbert-base-uncased
 
+Trained Model Repository:
+
+https://huggingface.co/SRIKATH111/movie-sentiment-distilbert
+
 ## Academic Project
 
-Module: CMP020L016 – Deep Learning Applications
+**Module:** CMP020L016 – Deep Learning Applications
 
-Project: Movie Review Sentiment Analysis
+**Project:** Movie Review Sentiment Analysis
